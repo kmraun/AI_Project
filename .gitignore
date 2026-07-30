@@ -1,0 +1,19 @@
+venv/
+__pycache__/
+*.pyc
+.env
+data/processed_chunks/*.json
+data/uploaded_pdfs/
+.streamlit/
+*.log
+.pytest_cache/
+
+# Frontend
+frontend/node_modules/
+frontend/.next/
+frontend/.turbo/
+frontend/npm-debug.log*
+
+# Editor/OS cruft
+.DS_Store
+.vscode/

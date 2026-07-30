@@ -1,0 +1,6 @@
+id,query,expected_intent,notes
+s1,"My monthly spends are Rs.30,000 on dining, Rs.40,000 on travel, Rs.20,000 on groceries, and Rs.15,000 on utilities. Suggest the best card-wise allocation.",monthly_optimization,"Matches spec Use Case 2 exactly."
+s2,"I have 40,000 reward points. Should I transfer them to hotel partners or airline partners?",transfer_strategy,"Matches spec Use Case 3; transfer_goal should be missing initially and trigger a clarification."
+s3,"I have 80,000 points. Tell me how to transfer them for maximum hotel value.",transfer_strategy,"transfer_goal=hotel should be extractable directly; still requires confirmation before computing the route."
+s4,"Compare Axis Atlas and SBI Cashback for a Rs.60,000 flight booking.",card_comparison,"Names specific cards; agent should still show all known cards for context but emphasize the two named."
+s5,"I am spending Rs.1,00,000 on hotels this month, optimizing for hotel points.",single_transaction,"transfer_goal-like preference embedded in a single-transaction query; should not be misclassified as transfer_strategy since no existing points balance is mentioned."

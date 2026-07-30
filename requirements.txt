@@ -1,0 +1,20 @@
+fastapi
+uvicorn
+streamlit
+langchain
+langchain-text-splitters
+langgraph
+langchain-google-genai
+google-genai
+langchain-postgres
+pgvector
+sqlalchemy
+psycopg2-binary
+pymupdf
+python-dotenv
+pandas
+pytest
+requests
+
+# See requirements-optional.txt for RAGAS (evaluation/ragas_eval.py) and
+# Phoenix (monitoring/phoenix_config.py) — heavier, optional dependencies.

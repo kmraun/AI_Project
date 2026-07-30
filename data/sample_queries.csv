@@ -1,0 +1,21 @@
+id,query,expected_category,expected_amount
+1,"I am spending Rs.50,000 on flights. Which card should I use?",flights,50000
+2,"I am paying Rs.25,000 insurance premium. Which card should I use?",insurance,25000
+3,"I am spending Rs.1,00,000 on hotels and want Marriott points.",hotels,100000
+4,"Which card is best for rent payment?",rent,
+5,"I have 50,000 points. Should I convert them to cashback?",unknown,
+6,"I am spending Rs.20,000 on dining this weekend.",dining,20000
+7,"I am spending Rs.15,000 on groceries this month.",groceries,15000
+8,"I need to pay a Rs.8,000 electricity bill. Which card is best?",utilities,8000
+9,"I am filling Rs.3,000 worth of fuel. Which card gives the most reward?",fuel,3000
+10,"I am booking a Rs.75,000 flight to Dubai. Which card should I use?",flights,75000
+11,"I am spending Rs.2,00,000 on a hotel stay for a wedding.",hotels,200000
+12,"I want to pay my Rs.12,000 credit card EMI insurance top-up.",insurance,12000
+13,"I am spending Rs.60,000 on dining and entertainment this month.",dining,60000
+14,"Which card should I use for a Rs.45,000 grocery run for a party?",groceries,45000
+15,"I am spending Rs.5,000 on fuel for a road trip.",fuel,5000
+16,"My rent is Rs.35,000 per month, which card gives the most rewards?",rent,35000
+17,"I'm booking Rs.30,000 in flights via a travel agent website, not the airline site.",flights,30000
+18,"Which card should I use?",unknown,
+19,"I am spending Rs.90,000 on hotels via SmartBuy for a business trip.",hotels,90000
+20,"I have 40,000 reward points. Should I transfer them to hotel partners or airline partners?",unknown,

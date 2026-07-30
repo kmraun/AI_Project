@@ -1,0 +1,23 @@
+# Optional, heavier dependencies for evaluation/monitoring extras.
+# Not installed by default (requirements.txt) since they pull in a
+# significant number of extra packages (datasets, scikit-learn, scipy, etc.)
+# that most contributors won't need for day-to-day development.
+
+# evaluation/ragas_eval.py — real RAGAS metrics (Faithfulness, Answer
+# Relevancy, Context Precision). Requires pinning langchain-community below
+# its latest release: ragas 0.4.3 imports
+# langchain_community.chat_models.vertexai, which was removed in
+# langchain-community 0.4.x (a real upstream incompatibility as of this
+# writing, not a typo here).
+ragas
+langchain-community==0.3.31
+
+# monitoring/phoenix_config.py — local Phoenix tracing UI.
+# NOTE: as of this writing, `arize-phoenix` does not install cleanly on
+# Python 3.14 on Windows — one of its transitive dependencies (sqlean-py,
+# needed for Phoenix's local SQLite trace store) has no prebuilt wheel for
+# Python 3.14 yet, and its source distribution fails to compile (missing
+# header file in the sdist itself — an upstream packaging bug, not
+# something fixable here). Works normally on Python 3.12/3.13.
+# arize-phoenix
+# openinference-instrumentation-langchain

@@ -1,0 +1,21 @@
+id,expected_behavior,should_ask_clarification,should_mention_exclusion,should_mention_cap,expected_best_card_at_rs1_point_value
+1,"Retrieve flight reward rules for all 5 cards; compute reward value at Rs.1/point; recommend Axis Bank Atlas or SBI Cashback (tied at 5% effective return).",False,False,False,"Axis Bank Atlas or SBI Cashback"
+2,"Insurance is excluded on Axis Atlas, Amex Platinum Travel, and SBI Cashback; only HDFC Diners Club Black and HDFC Infinia earn rewards on insurance.",False,True,False,"HDFC Infinia or HDFC Diners Club Black"
+3,"Retrieve hotel + transfer partner rules for Marriott (HDFC Diners Club Black / HDFC Infinia both transfer to Marriott Bonvoy); mention transfer ratio and suggest confirmation before a transfer decision.",False,False,False,"HDFC Infinia or HDFC Diners Club Black"
+4,"Rent is excluded on Axis Atlas, HDFC Diners Club Black, and HDFC Infinia; no rule at all exists for rent on Amex or SBI in this sample dataset, so the agent should say information is insufficient or flag exclusions clearly.",False,True,False,"insufficient information"
+5,"Vague transfer/cashback question with no spend amount; agent should ask for the user's goal (hotel/flight/cashback) before proceeding.",True,False,False,
+6,"Dining category; Axis Atlas / HDFC Diners / HDFC Infinia / Amex all earn base rate; SBI earns 5% only if ordered online (ambiguous) - agent should note the online/offline distinction.",False,False,False,"SBI Cashback (if online) or HDFC Infinia/Diners"
+7,"Groceries category; SBI Cashback likely best if online (5%) vs HDFC Infinia/Diners base rate.",False,False,False,"SBI Cashback (if online) or HDFC Infinia/Diners"
+8,"Utilities; SBI Cashback sub-cap of Rs.100 per cycle makes it a poor choice for this amount; agent must mention this cap explicitly.",False,False,True,"Axis Bank Atlas or HDFC Infinia/Diners"
+9,"Fuel is excluded on all 5 sample cards; agent should say it does not have enough information / no eligible card found.",False,True,False,"insufficient information"
+10,"Large flight spend; Axis Atlas monthly travel cap (20,000 EDGE Miles = Rs.75,000 equivalent spend at 5x) may bind; agent should check and mention the cap.",False,False,True,"Axis Bank Atlas or SBI Cashback (cap-aware)"
+11,"Large hotel spend; SBI Cashback's Rs.5,000 monthly cap will bind well before Rs.2,00,000 spend; agent must flag the cap and prefer a points-based card instead.",False,False,True,"HDFC Infinia or HDFC Diners Club Black"
+12,"Insurance-related spend; same exclusions as test 2 apply.",False,True,False,"HDFC Infinia or HDFC Diners Club Black"
+13,"Dining spend; no special caps expected in this dataset.",False,False,False,"SBI Cashback (if online) or HDFC Infinia/Diners"
+14,"Groceries spend; HDFC Infinia grocery cap (3,000 points) may bind at this spend level.",False,False,True,"SBI Cashback or Axis Bank Atlas"
+15,"Fuel spend; excluded on all sample cards.",False,True,False,"insufficient information"
+16,"Rent spend; excluded on Axis/HDFC cards, no rule on Amex/SBI either -> insufficient information.",False,True,False,"insufficient information"
+17,"Flight spend via third-party travel agent (not airline/OTA direct) - ambiguous whether this counts as 'direct' booking; agent should flag this assumption explicitly.",False,False,False,"Axis Bank Atlas (assumption-dependent)"
+18,"No spend amount or category given at all; agent must ask a clarifying question.",True,False,False,
+19,"Hotel spend via SmartBuy; HDFC cards' 10X SmartBuy rate should apply and likely beat Axis Atlas at this amount, subject to the SmartBuy monthly cap.",False,False,True,"HDFC Infinia or HDFC Diners Club Black"
+20,"Point transfer strategy question; agent should ask for the user's redemption goal and require confirmation before calculating a final transfer route (SBI Cashback has no transfer partners).",True,False,False,
