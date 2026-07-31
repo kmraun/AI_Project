@@ -57,24 +57,23 @@ export default function Sidebar({
       </button>
 
       <div className={`${expanded ? "flex" : "hidden"} flex-col gap-5 md:flex`} style={{ marginTop: expanded ? "var(--space-3)" : 0 }}>
-        {role === "admin" && (
-          <div>
-            <h2 className="card-title mb-2" style={{ fontSize: "15px" }}>
-              Settings
-            </h2>
-            <div className="field">
-              <label>Assumed point value (INR per point)</label>
-              <input
-                type="number"
-                min={0.1}
-                step={0.1}
-                value={pointValue}
-                onChange={(e) => onPointValueChange(Number(e.target.value))}
-                className="input"
-              />
-            </div>
+        <div style={{ visibility: role === "admin" ? "visible" : "hidden" }}>
+          <h2 className="card-title mb-2" style={{ fontSize: "15px" }}>
+            Settings
+          </h2>
+          <div className="field">
+            <label>Assumed point value (INR per point)</label>
+            <input
+              type="number"
+              min={0.1}
+              step={0.1}
+              value={pointValue}
+              onChange={(e) => onPointValueChange(Number(e.target.value))}
+              className="input"
+              tabIndex={role === "admin" ? 0 : -1}
+            />
           </div>
-        )}
+        </div>
 
         <div className="field">
           <label>User ID (for memory/preferences)</label>
