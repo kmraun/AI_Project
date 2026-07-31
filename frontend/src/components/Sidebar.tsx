@@ -41,7 +41,7 @@ export default function Sidebar({
 
   return (
     <aside
-      className="card w-full shrink-0 text-sm md:w-64 md:sticky md:top-4 md:self-start md:max-h-[calc(100vh-2rem)] md:overflow-y-auto"
+      className="card w-full shrink-0 text-sm md:w-64 md:overflow-y-auto"
       style={{ padding: "var(--space-4)" }}
     >
       <button

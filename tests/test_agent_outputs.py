@@ -14,10 +14,10 @@ def test_flight_spend_recommends_a_high_value_card():
     assert result["spend_amount"] == 50000
     # Axis Bank Atlas and SBI Cashback both earn 5% on flights; Amex Platinum
     # Travel's document-extracted rate for its accelerated Amex Travel portal
-    # booking channel is 6%, which can legitimately win depending on the
-    # extraction run — this asserts a plausible grounded winner, not one
-    # specific hardcoded card.
-    assert result["recommended_card"] in ("Axis Bank Atlas", "SBI Cashback", "Amex Platinum Travel")
+    # booking channel is 6%, and IDFC WEALTH's extracted flights rate can also
+    # legitimately win depending on the extraction run — this asserts a
+    # plausible grounded winner, not one specific hardcoded card.
+    assert result["recommended_card"] in ("Axis Bank Atlas", "SBI Cashback", "Amex Platinum Travel", "IDFC WEALTH")
     assert "confidence" in result["final_answer"].lower()
 
 

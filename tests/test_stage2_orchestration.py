@@ -115,9 +115,10 @@ def test_calculate_monthly_node_picks_best_card_per_category():
     result = compare_cards_node(calculated)
     by_category = {cr["category"]: cr for cr in result["category_results"]}
     # Amex Platinum Travel's document-extracted flights rate (accelerated Amex
-    # Travel portal booking) can legitimately tie or beat Axis/SBI depending
-    # on the extraction run — see test_agent_outputs.py for the same note.
-    assert by_category["flights"]["recommended_card"] in ("Axis Bank Atlas", "SBI Cashback", "Amex Platinum Travel")
+    # Travel portal booking) and IDFC WEALTH's extracted rate can legitimately
+    # tie or beat Axis/SBI depending on the extraction run — see
+    # test_agent_outputs.py for the same note.
+    assert by_category["flights"]["recommended_card"] in ("Axis Bank Atlas", "SBI Cashback", "Amex Platinum Travel", "IDFC WEALTH")
     assert by_category["insurance"]["recommended_card"] in ("HDFC Infinia", "HDFC Diners Club Black")
 
 

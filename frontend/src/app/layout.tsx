@@ -28,11 +28,13 @@ export default function RootLayout({
       lang="en"
       className={`${sourceSerif.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col" suppressHydrationWarning>
+      <body className="min-h-full flex flex-col md:h-screen md:overflow-hidden" suppressHydrationWarning>
         <RoleProvider>
           <ToastProvider>
             <Nav />
-            <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-6">{children}</main>
+            <main className="mx-auto w-full flex-1 px-4 py-6 md:flex md:min-h-0 md:flex-col md:px-8">
+              {children}
+            </main>
           </ToastProvider>
         </RoleProvider>
       </body>

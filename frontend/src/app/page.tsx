@@ -215,7 +215,7 @@ export default function ChatPage() {
   }
 
   return (
-    <div className="flex flex-col gap-6 md:flex-row">
+    <div className="flex flex-col gap-6 md:flex-row md:flex-1 md:min-h-0">
       <Sidebar
         pointValue={pointValue}
         onPointValueChange={setPointValue}
@@ -224,7 +224,7 @@ export default function ChatPage() {
         onNewConversation={handleNewConversation}
       />
 
-      <div className="relative flex flex-1 flex-col" style={{ minHeight: "70vh" }}>
+      <div className="relative flex flex-1 flex-col min-h-[70vh] md:min-h-0">
         <p className="text-muted mb-4" style={{ fontSize: "13px" }}>
           Grounded card recommendations — retrieved, calculated, explained.
         </p>
@@ -232,7 +232,7 @@ export default function ChatPage() {
         <div
           ref={scrollContainerRef}
           onScroll={handleScroll}
-          className="flex flex-1 flex-col gap-4 overflow-y-auto"
+          className="flex flex-1 min-h-0 flex-col gap-4 overflow-y-auto"
           style={{ paddingBottom: "var(--space-4)" }}
         >
           {messages.length === 0 && (

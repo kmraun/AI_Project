@@ -160,6 +160,27 @@ def route_by_intent(state: AgentState) -> str:
 MAX_CLARIFICATION_ATTEMPTS = 1
 
 
+def _missing_info_question(state: AgentState) -> str:
+    # Ask only for what's actually missing — an umbrella category like
+    # "travel" already carries a valid amount, so re-asking for the amount
+    # too is confusing and reads like the answer was ignored.
+    category_spends = state.get("category_spends") or []
+    has_unknown_category = any(c["category"] == "unknown" for c in category_spends)
+    has_amount = state.get("spend_amount") is not None or any(
+        c.get("amount") is not None for c in category_spends
+    )
+
+    if has_amount and (has_unknown_category or state.get("spend_category") is None):
+        return (
+            "Got the amount — which specific category is this for? "
+            "(e.g. flights, hotels, dining, groceries, utilities, rent, insurance, fuel)"
+        )
+    return (
+        "Could you tell me the spend amount and category? "
+        "(e.g. flights, hotels, dining, groceries, utilities, rent, insurance, fuel)"
+    )
+
+
 def clarify_missing_info_node(state: AgentState) -> AgentState:
     attempts = state.get("clarification_attempts", 0)
     if attempts >= MAX_CLARIFICATION_ATTEMPTS:
@@ -170,10 +191,7 @@ def clarify_missing_info_node(state: AgentState) -> AgentState:
     answer = interrupt(
         {
             "kind": "missing_info",
-            "question": (
-                "Could you tell me the spend amount and category? "
-                "(e.g. flights, hotels, dining, groceries, utilities, rent, insurance, fuel)"
-            ),
+            "question": _missing_info_question(state),
         }
     )
     return {
